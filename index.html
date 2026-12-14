@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자비스</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#0b5ea8">
+<script>/* 자비스 폰 시작 화면: 이 페이지에는 자료·토큰이 없다. 토큰은 폰 브라우저(localStorage)에만 저장하고,
+   열 때마다 비공개 자료 저장소의 app/index.html(최신 앱)을 받아 화면에 띄운다. */
+(function(){var c={};try{c=JSON.parse(localStorage.getItem('mybiseo.cfg')||'{}')}catch(e){}
+window.__CFG=c;if(!c.repo||!c.tok)return;window.__JB=1;
+try{var x=new XMLHttpRequest();x.open('GET','https://api.github.com/repos/'+c.repo+'/contents/app/index.html?t='+Date.now(),false);
+x.setRequestHeader('Authorization','Bearer '+c.tok);x.setRequestHeader('Accept','application/vnd.github.raw');x.send();
+var t=x.responseText;if(x.status===200&&t.indexOf('JARVIS_BOOT')>=0){document.write(t.replace(/^[\s\S]*?<head[^>]*>/i,'')+'<plaintext style="display:none">');return}
+window.__ERR=x.status===401?'토큰이 맞지 않거나 만료되었습니다':x.status===404?'저장소 이름을 찾을 수 없습니다':'연결 실패 ('+x.status+')'}catch(e){window.__ERR='인터넷 연결을 확인하세요'}})();
+</script>
+<style>body{margin:0;font-family:"Malgun Gothic",sans-serif;background:#0a1a2b;color:#e8f1fa;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.b{width:min(92vw,380px);padding:24px;background:#12283f;border-radius:14px}h1{margin:0 0 4px;font-size:22px}p{margin:0 0 16px;font-size:13px;color:#9fb6cc;line-height:1.5}
+label{display:block;font-size:13px;margin:12px 0 4px}input{width:100%;box-sizing:border-box;padding:12px;border-radius:8px;border:1px solid #2b4a68;background:#0a1a2b;color:#fff;font-size:15px}
+button{margin-top:18px;width:100%;padding:13px;border:0;border-radius:8px;background:#0b5ea8;color:#fff;font-size:16px;font-weight:bold}.e{color:#ff8a8a;font-size:13px;margin-top:10px}</style>
+</head><body>
+<div class="b"><h1>자비스</h1><p>처음 한 번만 연결 정보를 넣습니다. 이 폰 브라우저에만 저장됩니다.</p>
+<label>자료 저장소</label><input id="r" value="junbeom993-prog/my-biseo-data" autocapitalize="off" autocorrect="off">
+<label>GitHub 토큰 (github_pat_로 시작)</label><input id="k" type="password" autocapitalize="off" autocorrect="off">
+<div class="e" id="e"></div><button id="s">연결</button></div>
+<script>var c=window.__CFG||{};if(c.repo)document.getElementById('r').value=c.repo;if(window.__ERR)document.getElementById('e').textContent=window.__ERR;
+document.getElementById('s').onclick=function(){var r=document.getElementById('r').value.trim(),k=document.getElementById('k').value.trim();
+if(!r||!k){document.getElementById('e').textContent='저장소와 토큰을 모두 넣으세요';return}
+c.repo=r;c.tok=k;localStorage.setItem('mybiseo.cfg',JSON.stringify(c));location.reload()};</script>
+</body></html>
