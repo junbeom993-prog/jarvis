@@ -9,6 +9,8 @@
 <script>/* 자비스 폰 시작 화면: 이 페이지에는 자료·토큰이 없다. 토큰은 폰 브라우저(localStorage)에만 저장하고,
    열 때마다 비공개 자료 저장소의 app/index.html(최신 앱)을 받아 화면에 띄운다. */
 (function(){var c={};try{c=JSON.parse(localStorage.getItem('mybiseo.cfg')||'{}')}catch(e){}
+/* PC 자비스가 보여 준 QR(주소 #t=토큰)로 열면 토큰을 저장하고 주소에서 바로 지운다. #뒤는 서버로 가지 않는다 */
+var m=location.hash.match(/[#&]t=([^&]+)/);if(m){c.tok=decodeURIComponent(m[1]);if(!c.repo)c.repo='junbeom993-prog/my-biseo-data';try{localStorage.setItem('mybiseo.cfg',JSON.stringify(c))}catch(e){}history.replaceState(null,'',location.pathname)}
 window.__CFG=c;if(!c.repo||!c.tok)return;window.__JB=1;
 try{var x=new XMLHttpRequest();x.open('GET','https://api.github.com/repos/'+c.repo+'/contents/app/index.html?t='+Date.now(),false);
 x.setRequestHeader('Authorization','Bearer '+c.tok);x.setRequestHeader('Accept','application/vnd.github.raw');x.send();
